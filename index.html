@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple To-Do App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #f1f5f9;
+      font-family: Arial, sans-serif;
+      color: #1e293b;
+    }
+
+    main {
+      width: min(92%, 420px);
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    h1 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 0.75rem 1rem;
+      border: 0;
+      border-radius: 6px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    ul {
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    li span {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    li.done span {
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+
+    .delete {
+      padding: 0.4rem 0.65rem;
+      background: #ef4444;
+    }
+
+    .delete:hover {
+      background: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My To-Do List</h1>
+    <form id="todo-form">
+      <input id="todo-input" type="text" placeholder="Add a task..." aria-label="New task" required>
+      <button type="submit">Add</button>
+    </form>
+    <ul id="todo-list"></ul>
+  </main>
+
+  <script>
+    const form = document.querySelector('#todo-form');
+    const input = document.querySelector('#todo-input');
+    const list = document.querySelector('#todo-list');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      const item = document.createElement('li');
+      const checkbox = document.createElement('input');
+      const label = document.createElement('span');
+      const deleteButton = document.createElement('button');
+
+      checkbox.type = 'checkbox';
+      checkbox.setAttribute('aria-label', `Mark ${text} complete`);
+      label.textContent = text;
+      deleteButton.textContent = 'Delete';
+      deleteButton.className = 'delete';
+      deleteButton.type = 'button';
+
+      checkbox.addEventListener('change', () => {
+        item.classList.toggle('done', checkbox.checked);
+      });
+
+      deleteButton.addEventListener('click', () => item.remove());
+
+      item.append(checkbox, label, deleteButton);
+      list.append(item);
+      input.value = '';
+      input.focus();
+    });
+  </script>
+</body>
+</html>
